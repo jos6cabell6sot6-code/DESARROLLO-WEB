@@ -1,0 +1,635 @@
+
+/* ==========================================
+   CANCHA LA 10 - PAGINA PRINCIPAL
+   Diseño deportivo rojo, negro y blanco
+   ========================================== */
+
+:root {
+    --c10-red: #e5232e;
+    --c10-red-dark: #bd1722;
+    --c10-black: #171717;
+    --c10-white: #ffffff;
+    --c10-gray: #656565;
+    --c10-light: #f4f5f7;
+    --c10-border: #e5e7eb;
+    --c10-shadow: 0 8px 25px rgba(0, 0, 0, .09);
+}
+
+/* BASE */
+
+body {
+    background: var(--c10-light);
+    color: var(--c10-black);
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+main {
+    width: 100%;
+    overflow: hidden;
+}
+
+main a {
+    text-decoration: none;
+}
+
+/* BANNER PRINCIPAL */
+
+.hero-section {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 35px;
+    min-height: 480px;
+    padding: 65px clamp(24px, 7vw, 100px);
+    color: var(--c10-white);
+    overflow: hidden;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(10, 12, 12, .94) 0%,
+            rgba(10, 12, 12, .78) 48%,
+            rgba(10, 12, 12, .30) 100%
+        ),
+        url('../img/canchas/banner.jpg') center 55% / cover no-repeat,
+        #252525;
+}
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: 6px;
+    background: var(--c10-red);
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 800px;
+    animation: c10Entrance .6s ease both;
+}
+
+.hero-content h1 {
+    color: var(--c10-white);
+    font-size: clamp(2.2rem, 5vw, 4.3rem);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+}
+
+.hero-content .highlight {
+    color: #ff404a;
+    text-shadow: 0 3px 15px rgba(229, 35, 46, .25);
+}
+
+.hero-content > p {
+    max-width: 650px;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    color: #eeeeee;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+}
+
+.hero-buttons .btn-primary,
+.hero-buttons .btn-secondary {
+    min-height: 48px;
+    padding: 13px 23px;
+    border-radius: 7px;
+    font-weight: 700;
+    justify-content: center;
+    transition: .25s ease;
+}
+
+.hero-buttons .btn-primary {
+    color: white;
+    background: var(--c10-red);
+    border: 2px solid var(--c10-red);
+}
+
+.hero-buttons .btn-primary:hover {
+    background: var(--c10-red-dark);
+    border-color: var(--c10-red-dark);
+    transform: translateY(-2px);
+}
+
+.hero-buttons .btn-secondary {
+    color: white;
+    background: rgba(255, 255, 255, .08);
+    border: 2px solid rgba(255, 255, 255, .8);
+}
+
+.hero-buttons .btn-secondary:hover {
+    color: var(--c10-black);
+    background: white;
+}
+
+/* ESTADÍSTICAS */
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 100%;
+    max-width: 750px;
+}
+
+.stat {
+    flex: 1 1 140px;
+    padding: 17px 20px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .09);
+    backdrop-filter: blur(8px);
+}
+
+.stat i {
+    display: block;
+    color: #ff5059;
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+}
+
+.stat h3 {
+    color: white;
+    font-size: 1.8rem;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.stat p {
+    color: #eeeeee;
+    font-size: .9rem;
+    margin-top: 3px;
+}
+
+/* SECCIONES */
+
+.section-card {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 42px clamp(18px, 4vw, 48px);
+}
+
+.glass-card {
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+.glass-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.glass-card > h2 {
+    color: var(--c10-black);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: none;
+    padding: 0 0 15px;
+    margin-bottom: 24px;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -.4px;
+    border-bottom: 2px solid var(--c10-border);
+}
+
+.glass-card > h2 i {
+    color: var(--c10-red);
+}
+
+/* CANCHAS DESTACADAS */
+
+.canchas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.cancha-card-3d {
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--c10-border);
+    border-radius: 13px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .05);
+    transition: transform .25s ease, box-shadow .25s ease;
+    animation: c10Entrance .5s ease both;
+}
+
+.cancha-card-3d:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--c10-shadow);
+}
+
+.cancha-card-3d .cancha-img {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #e5e7eb;
+}
+
+.cancha-card-3d .cancha-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+.cancha-card-3d:hover .cancha-img img {
+    transform: scale(1.05);
+}
+
+.cancha-card-3d .cancha-info {
+    padding: 22px;
+}
+
+.cancha-card-3d .cancha-info h3 {
+    color: var(--c10-black);
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.cancha-card-3d .cancha-tipo {
+    color: var(--c10-gray);
+    font-size: .95rem;
+    margin-bottom: 10px;
+}
+
+.cancha-card-3d .cancha-tipo i {
+    color: var(--c10-red);
+    margin-right: 5px;
+}
+
+.cancha-card-3d .cancha-precio {
+    color: var(--c10-red);
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.cancha-card-3d .btn-reservar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 18px;
+    border-radius: 7px;
+    background: var(--c10-red);
+    color: white;
+    font-weight: 700;
+    text-align: center;
+    transition: .2s ease;
+}
+
+.cancha-card-3d .btn-reservar:hover {
+    background: var(--c10-red-dark);
+}
+
+/* MENSAJES VACÍOS */
+
+.canchas-grid > p,
+.eventos-grid > p,
+.testimonios-grid > p {
+    grid-column: 1 / -1;
+    padding: 24px;
+    color: var(--c10-gray);
+    background: white;
+    border: 1px solid var(--c10-border);
+    border-radius: 10px;
+}
+
+/* PRÓXIMOS EVENTOS */
+
+.eventos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.evento-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px;
+    background: white;
+    border: 1px solid var(--c10-border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .04);
+    transition: .25s ease;
+}
+
+.evento-card:hover {
+    border-color: #f1a3a7;
+    box-shadow: var(--c10-shadow);
+    transform: translateY(-3px);
+}
+
+.evento-fecha {
+    flex: 0 0 70px;
+    min-height: 78px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: var(--c10-red);
+    border-radius: 9px;
+}
+
+.evento-fecha .dia {
+    font-size: 1.8rem;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.evento-fecha .mes {
+    font-size: .85rem;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.evento-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.evento-info h3 {
+    color: var(--c10-black);
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.evento-info p {
+    color: var(--c10-gray);
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.evento-info .btn-mas {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--c10-red);
+    font-weight: 700;
+}
+
+.evento-info .btn-mas:hover {
+    color: var(--c10-red-dark);
+}
+
+/* TESTIMONIOS */
+
+.testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.testimonio {
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--c10-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .04);
+}
+
+.testimonio-estrellas {
+    color: #e7a400;
+    margin-bottom: 15px;
+}
+
+.testimonio-texto {
+    color: #444444;
+    font-size: .97rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.testimonio-autor {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--c10-border);
+    color: var(--c10-black);
+    font-weight: 700;
+}
+
+.testimonio-autor i {
+    font-size: 1.8rem;
+    color: var(--c10-red);
+}
+
+/* LLAMADA A LA ACCIÓN */
+
+.cta-section {
+    position: relative;
+    margin: 20px clamp(18px, 4vw, 48px) 55px;
+    padding: clamp(35px, 6vw, 70px) 24px;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(115deg, rgba(22, 22, 22, .96),
+        rgba(60, 12, 16, .92));
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.cta-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--c10-red);
+}
+
+.cta-content {
+    position: relative;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.cta-content h2 {
+    color: white;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.cta-content p {
+    color: #eeeeee;
+    font-size: 1.05rem;
+    margin-bottom: 25px;
+}
+
+.cta-content .btn-primary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 25px;
+    border: 2px solid var(--c10-red);
+    border-radius: 7px;
+    background: var(--c10-red);
+    color: white;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.cta-content .btn-primary:hover {
+    background: var(--c10-red-dark);
+    border-color: var(--c10-red-dark);
+    transform: translateY(-2px);
+}
+
+/* ANIMACIÓN */
+
+@keyframes c10Entrance {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .hero-section {
+        min-height: 430px;
+        padding: 45px 30px;
+    }
+
+    .canchas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .testimonios-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .eventos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .hero-section {
+        min-height: auto;
+        padding: 45px 20px 30px;
+        gap: 28px;
+        background-position: center;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2rem, 9vw, 3rem);
+        letter-spacing: -.7px;
+    }
+
+    .hero-content > p {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .hero-buttons > a {
+        width: 100%;
+    }
+
+    .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .stat {
+        min-width: 0;
+        padding: 12px 7px;
+        text-align: center;
+    }
+
+    .stat h3 {
+        font-size: 1.35rem;
+    }
+
+    .stat p {
+        font-size: .75rem;
+    }
+
+    .stat i {
+        font-size: 1.1rem;
+    }
+
+    .section-card {
+        padding: 28px 16px;
+    }
+
+    .glass-card > h2 {
+        font-size: 1.4rem;
+        margin-bottom: 18px;
+    }
+
+    .canchas-grid,
+    .testimonios-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cancha-card-3d .cancha-img {
+        height: 210px;
+    }
+
+    .evento-card {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .evento-fecha {
+        flex-basis: 60px;
+        min-height: 70px;
+    }
+
+    .evento-fecha .dia {
+        font-size: 1.5rem;
+    }
+
+    .cta-section {
+        margin: 10px 16px 35px;
+        padding: 35px 18px;
+    }
+
+    .cta-content p {
+        font-size: .95rem;
+    }
+}
